@@ -1,0 +1,59 @@
+identity:
+  name: image_search
+  author: searlo
+  label:
+    en_US: Image Search
+description:
+  human:
+    en_US: "Live image results as JSON: image URL, thumbnail, width, height and source page. 1 credit per search."
+  llm: "Searches for images. Returns JSON with the image URL, thumbnail URL, width, height and source page for each image."
+parameters:
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: Query
+    human_description:
+      en_US: "What to search for."
+    llm_description: "What the images should show, as a person would type it."
+    form: llm
+  - name: num
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 10
+    label:
+      en_US: Number of results
+    human_description:
+      en_US: "How many results to return, from 1 to 10."
+    form: form
+  - name: country
+    type: string
+    required: false
+    label:
+      en_US: Country
+    human_description:
+      en_US: "Two-letter country code for the results, for example us or de."
+    form: form
+  - name: language
+    type: string
+    required: false
+    label:
+      en_US: Language
+    human_description:
+      en_US: "Language code for the results, for example en or de."
+    form: form
+  - name: page
+    type: number
+    required: false
+    default: 1
+    min: 1
+    label:
+      en_US: Page
+    human_description:
+      en_US: "Results page to return, starting at 1."
+    form: form
+extra:
+  python:
+    source: tools/image_search.py

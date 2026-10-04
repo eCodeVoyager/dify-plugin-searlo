@@ -1,0 +1,50 @@
+identity:
+  name: ai_answer
+  author: searlo
+  label:
+    en_US: AI Answer
+description:
+  human:
+    en_US: "Ask an AI answer engine (ChatGPT, Copilot, Gemini, Grok, AI Mode or Perplexity) and get its answer with the sources it cited. 2 to 8 credits, by engine."
+  llm: "Asks a consumer AI answer engine a question the way a person would, and returns its answer with the sources it cited and the cited domains. Use it to see what an AI engine says about a brand, product or topic, and which sites it links to."
+parameters:
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: Question
+    human_description:
+      en_US: "The question to ask."
+    llm_description: "The question, as a person would type it."
+    form: llm
+  - name: engine
+    type: select
+    required: false
+    default: chatgpt
+    options:
+      - value: chatgpt
+        label:
+          en_US: ChatGPT (8 credits)
+      - value: copilot
+        label:
+          en_US: Copilot (8 credits)
+      - value: gemini
+        label:
+          en_US: Gemini (4 credits)
+      - value: grok
+        label:
+          en_US: Grok (6 credits)
+      - value: aimode
+        label:
+          en_US: AI Mode (5 credits)
+      - value: perplexity
+        label:
+          en_US: Perplexity (2 credits)
+    label:
+      en_US: Engine
+    human_description:
+      en_US: "Which AI answer engine to ask. An engine that is switched off returns an error and uses no credits."
+    form: form
+extra:
+  python:
+    source: tools/ai_answer.py

@@ -181,7 +181,9 @@ tests/
 .venv/
 .pytest_cache/
 .ruff_cache/
-pyproject.toml
 uv.lock
 .env.example
 .gitattributes
+
+# Submission notes (not part of the plugin)
+marketplace/

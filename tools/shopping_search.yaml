@@ -1,0 +1,49 @@
+identity:
+  name: shopping_search
+  author: searlo
+  label:
+    en_US: Shopping Search
+description:
+  human:
+    en_US: "Products as JSON: title, price, discount, merchant, shipping, rating and link. 1 credit per search."
+  llm: "Searches products for sale. Returns JSON with title, price, original price, discount, merchant, shipping, rating, rating count and link for each product."
+parameters:
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: Query
+    human_description:
+      en_US: "What to search for."
+    llm_description: "The product to search for, as a person would type it."
+    form: llm
+  - name: num
+    type: number
+    required: false
+    default: 20
+    min: 1
+    max: 55
+    label:
+      en_US: Number of results
+    human_description:
+      en_US: "How many results to return, from 1 to 55."
+    form: form
+  - name: country
+    type: string
+    required: false
+    label:
+      en_US: Country
+    human_description:
+      en_US: "Two-letter country code for the results, for example us or de."
+    form: form
+  - name: language
+    type: string
+    required: false
+    label:
+      en_US: Language
+    human_description:
+      en_US: "Language code for the results, for example en or de."
+    form: form
+extra:
+  python:
+    source: tools/shopping_search.py

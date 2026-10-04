@@ -1,27 +1,11 @@
-## Privacy Policy
+# Privacy policy: Searlo plugin for Dify
 
-!!! Please fill in the privacy policy of the plugin.
+**What the plugin sends.** When a tool runs, the plugin sends the tool's inputs (the query or question, and the options you set: number of results, country, language, device, page, engine) and your Searlo API key to the Searlo API at `https://api.searlo.tech`. It sends nothing else and contacts no other service.
 
-> Replace this template with the actual privacy policy of your plugin before publishing.
-> An empty or placeholder PRIVACY.md will cause your Marketplace submission to be rejected.
-> See the [Plugin Privacy Protection Guidelines](https://docs.dify.ai/plugins/publish-plugins/plugin-privacy-protection-guidelines) for details.
+**What the plugin stores.** The plugin itself does not collect, store or log user data. Dify stores your API key as an encrypted credential. The plugin keeps no files and no cache.
 
-### Data Collection
+**What Searlo stores.** Searlo processes each request to return results and to bill credits. Searlo logs the requests made with your API key (query, endpoint, time and credits used) for billing, usage statistics and abuse prevention, and shows them in your dashboard. Searlo does not sell this data. The full policy is at https://searlo.tech/privacy.
 
-Describe what data your plugin collects, for example:
+**Third parties.** To answer a request, Searlo fetches public search results and, for AI answers, asks the AI answer engine you chose. Your API key is never shared with them.
 
-- Whether the plugin collects personal data (name, email, phone number, etc.)
-- Credentials or API keys the plugin requires and how they are stored
-- Any other user content the plugin processes
-
-### Data Usage
-
-Describe how the collected data is used and whether it is shared with any third-party services. List each third-party service the plugin calls and link to its privacy policy.
-
-### Data Retention
-
-Describe how long data is retained and how users can request deletion.
-
-### Contact
-
-Provide a contact method for privacy-related questions.
+**Contact.** hello@searlo.tech
