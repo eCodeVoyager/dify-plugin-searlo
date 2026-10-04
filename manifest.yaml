@@ -1,0 +1,35 @@
+version: 0.0.1
+type: plugin
+author: searlo
+name: searlo
+label:
+  en_US: searlo
+  ja_JP: searlo
+  zh_Hans: searlo
+  pt_BR: searlo
+description:
+  en_US: 'Live search results as clean JSON: web, news, images, maps, shopping, full results pages and AI answers.'
+  ja_JP: 'Live search results as clean JSON: web, news, images, maps, shopping, full results pages and AI answers.'
+  zh_Hans: 'Live search results as clean JSON: web, news, images, maps, shopping, full results pages and AI answers.'
+  pt_BR: 'Live search results as clean JSON: web, news, images, maps, shopping, full results pages and AI answers.'
+icon: icon.svg
+icon_dark: icon-dark.svg
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/searlo.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2026-10-04T20:31:16.8370003+06:00
+privacy: PRIVACY.md
+verified: false

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.difypkg
+.pytest_cache/
+.ruff_cache/
+.env
