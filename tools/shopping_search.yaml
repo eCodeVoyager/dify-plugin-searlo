@@ -5,7 +5,7 @@ identity:
     en_US: Shopping Search
 description:
   human:
-    en_US: "Products as JSON: title, price, discount, merchant, shipping, rating and link. 1 credit per search."
+    en_US: "Products as JSON: title, price, discount, merchant, shipping, rating and link. Billed per search in Searlo credits (see searlo.tech/pricing)."
   llm: "Searches products for sale. Returns JSON with title, price, original price, discount, merchant, shipping, rating, rating count and link for each product."
 parameters:
   - name: query

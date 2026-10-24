@@ -21,8 +21,8 @@ credentials_for_provider:
     placeholder:
       en_US: sk_...
     help:
-      en_US: Get your API key from the Searlo dashboard. New accounts get 3,000 free credits.
-    url: https://searlo.tech
+      en_US: Get your API key from the Searlo dashboard. New accounts get free credits, no card needed.
+    url: https://dashboard.searlo.tech/auth
 tools:
   - tools/web_search.yaml
   - tools/news_search.yaml

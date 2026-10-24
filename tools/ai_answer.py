@@ -6,7 +6,8 @@ from dify_plugin.entities.tool import ToolInvokeMessage
 
 from utils.searlo import searlo_get, text_param
 
-ENGINES = ("chatgpt", "copilot", "gemini", "grok", "aimode", "perplexity")
+# The engines the Searlo API serves; Perplexity is switched off there.
+ENGINES = ("chatgpt", "gemini", "copilot", "aimode", "grok")
 
 
 class AiAnswerTool(Tool):

@@ -215,7 +215,9 @@ def test_results_page(api) -> None:
     route = api.get("/search/serp").respond(
         json={
             "success": True,
-            "organic": [{"position": 1, "title": "A", "link": "https://a.example", "snippet": "s"}],
+            "organic": [
+                {"position": 1, "title": "A", "url": "https://a.example", "domain": "a.example", "snippet": "s"}
+            ],
             "ads": [{"title": "Ad"}],
             "peopleAlsoAsk": [{"question": "Why?"}],
             "relatedSearches": [{"query": "more"}],
@@ -224,17 +226,32 @@ def test_results_page(api) -> None:
             "aioverview": {"text": "Overview"},
         }
     )
-    out = json_of(run("results_page", {"query": "best crm", "country": "DE", "language": "DE", "device": "mobile"}))
-    assert dict(route.calls.last.request.url.params) == {
-        "q": "best crm",
-        "gl": "de",
-        "hl": "de",
-        "device": "mobile",
-        "page": "1",
-    }
+    out = json_of(run("results_page", {"query": "best crm", "country": "DE", "language": "DE"}))
+    assert dict(route.calls.last.request.url.params) == {"q": "best crm", "gl": "de", "hl": "de", "page": "1"}
     assert out["aiOverview"] == {"text": "Overview"}
     assert out["ads"] == [{"title": "Ad"}]
-    assert out["organic"][0]["link"] == "https://a.example"
+    # The results page names the address `url`; dropping it would leave results without links.
+    assert out["organic"][0] == {
+        "position": 1,
+        "title": "A",
+        "url": "https://a.example",
+        "domain": "a.example",
+        "snippet": "s",
+    }
+
+
+@pytest.mark.parametrize("off", [False, "false"])
+def test_results_page_can_skip_the_ai_overview(api, off) -> None:
+    route = api.get("/search/serp").respond(json={"success": True, "organic": []})
+    run("results_page", {"query": "q", "include_ai_overview": off})
+    assert route.calls.last.request.url.params["aioverview"] == "false"
+
+
+def test_results_page_refuses_a_city_as_country(api) -> None:
+    route = api.get("/search/serp").respond(json={})
+    with pytest.raises(ValueError, match="two-letter"):
+        run("results_page", {"query": "q", "country": "Berlin"})
+    assert not route.called
 
 
 def test_ai_answer(api) -> None:
@@ -266,6 +283,9 @@ def test_ai_answer_defaults_to_chatgpt_and_refuses_unknown_engines(api) -> None:
     assert route.calls.last.request.url.params["engine"] == "chatgpt"
     with pytest.raises(ValueError, match="Unknown engine"):
         run("ai_answer", {"query": "q", "engine": "bard"})
+    # Switched off on the API, so not offered.
+    with pytest.raises(ValueError, match="Unknown engine"):
+        run("ai_answer", {"query": "q", "engine": "perplexity"})
 
 
 @pytest.mark.parametrize(

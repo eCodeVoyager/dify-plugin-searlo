@@ -5,7 +5,7 @@ identity:
     en_US: News Search
 description:
   human:
-    en_US: "Live news results as JSON: headline, link, snippet, publisher and date. 1 credit per search."
+    en_US: "Live news results as JSON: headline, link, snippet, publisher and date. Billed per search in Searlo credits (see searlo.tech/pricing)."
   llm: "Searches recent news articles. Returns JSON with headline, link, snippet, publisher and date for each article."
 parameters:
   - name: query

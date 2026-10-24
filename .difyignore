@@ -187,3 +187,6 @@ uv.lock
 
 # Submission notes (not part of the plugin)
 marketplace/
+
+# Repository-only files
+CHANGELOG.md

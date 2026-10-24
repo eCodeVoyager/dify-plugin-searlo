@@ -4,8 +4,8 @@
 
 - **Author**: searlo
 - **Plugin name**: searlo
-- **Version**: 0.1.0
-- **Source repository**: https://github.com/eCodeVoyager/dify-plugin-searlo
+- **Version**: 0.2.0
+- **Source repository**: https://github.com/searlo/dify-plugin-searlo
 - **Contact**: hello@searlo.tech
 
 ## Submission type
@@ -15,7 +15,7 @@
 
 ## What changed
 
-New tool plugin for Searlo, a search API that returns live search results as clean JSON. Seven tools: Web Search, News Search, Image Search, Maps Search, Shopping Search, Results Page (the full results page with organic results, AI overview, ads, related questions and knowledge panel) and AI Answer (an AI answer engine's answer with the sources it cited). One credential: the user's Searlo API key, validated against the free credit-balance endpoint.
+New tool plugin for Searlo, a search API that returns live search results as clean JSON. Seven tools: Web Search, News Search, Image Search, Maps Search, Shopping Search, Results Page (the full results page with organic results, AI overview, ads, related questions and knowledge panel) and AI Answer (the answer of ChatGPT, Gemini, Microsoft Copilot, Google AI Mode or Grok, with the sources it cited). One credential: the user's Searlo API key, validated against the free credit-balance endpoint. Usage is billed in Searlo credits on the user's own account (new accounts get free credits).
 
 ## Risk level
 
@@ -39,14 +39,15 @@ The plugin only calls one fixed, documented HTTPS API (`https://api.searlo.tech/
 
 ## Security and privacy notes
 
-None of the listed sensitive capabilities. The plugin makes GET requests to one fixed host, `api.searlo.tech`, with a 15 to 150 second timeout per tool. It does not fetch user-supplied URLs, run code, or touch the filesystem. The API key is sent only in the `x-api-key` header to that host and never appears in errors or logs.
+None of the listed sensitive capabilities. The validator's "arbitrary network requests" signal is the single `httpx.get` in `utils/searlo.py`: its URL is the fixed constant `https://api.searlo.tech/api/v1` plus a fixed path per tool, and user input only ever goes into query parameters. The plugin makes GET requests to that one host, `api.searlo.tech`, with a 15 to 150 second timeout per tool. It does not fetch user-supplied URLs, run code, or touch the filesystem. The API key is sent only in the `x-api-key` header to that host and never appears in errors or logs.
 
 ## Local validation
 
 ```
-dify plugin package ./dify-plugin-searlo          # dify CLI 0.6.10: packaged successfully
-python3 validator/validate-difypkg.py searlo-0.1.0.difypkg --pr-body-file PR_BODY.md
-pytest                                           # 36 passed, HTTP mocked
+dify plugin package ./dify-plugin-searlo -o searlo-0.2.0.difypkg   # dify CLI 0.6.10: packaged successfully
+python3 validator/validate-difypkg.py searlo-0.2.0.difypkg --pr-body-file PR_BODY.md
+                                                                   # dify-marketplace-toolkit: 0 blocking failures
+pytest                                                             # 39 passed, HTTP mocked
 ```
 
 ## Reviewer notes

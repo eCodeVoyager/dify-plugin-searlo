@@ -5,7 +5,7 @@ identity:
     en_US: Results Page
 description:
   human:
-    en_US: "The full results page as JSON: organic results, AI overview, ads, related questions, related searches, videos and knowledge panel. 3 credits per page."
+    en_US: "The full results page as JSON: organic results, AI overview, ads, related questions, related searches, videos and knowledge panel. Billed per page in Searlo credits (see searlo.tech/pricing)."
   llm: "Gets the full search results page for a query as JSON: organic results, the AI overview, ads, related questions, related searches, videos and the knowledge panel. Use it when you need more than the organic links."
 parameters:
   - name: query
@@ -24,7 +24,7 @@ parameters:
     label:
       en_US: Country
     human_description:
-      en_US: "Two-letter country code for the results, for example us or de."
+      en_US: "Two-letter country code for the results, for example us or de. Country only: city and state are not available."
     form: form
   - name: language
     type: string
@@ -35,24 +35,14 @@ parameters:
     human_description:
       en_US: "Language code for the results, for example en or de."
     form: form
-  - name: device
-    type: select
+  - name: include_ai_overview
+    type: boolean
     required: false
-    default: desktop
-    options:
-      - value: desktop
-        label:
-          en_US: Desktop
-      - value: mobile
-        label:
-          en_US: Mobile
-      - value: tablet
-        label:
-          en_US: Tablet
+    default: true
     label:
-      en_US: Device
+      en_US: Include AI overview
     human_description:
-      en_US: "Device the results page is fetched for."
+      en_US: "On by default. A page whose AI overview has to be rendered costs more credits; turn this off to skip the overview."
     form: form
   - name: page
     type: number

@@ -5,7 +5,7 @@ identity:
     en_US: Web Search
 description:
   human:
-    en_US: "Live web results as JSON: position, title, link, snippet and date. 1 credit per search."
+    en_US: "Live web results as JSON: position, title, link, snippet and date. Billed per search in Searlo credits (see searlo.tech/pricing)."
   llm: "Searches the web for live results. Returns JSON with position, title, link, snippet and date for each result. Use it for current events and for facts you need to check."
 parameters:
   - name: query

@@ -5,7 +5,7 @@ identity:
     en_US: Image Search
 description:
   human:
-    en_US: "Live image results as JSON: image URL, thumbnail, width, height and source page. 1 credit per search."
+    en_US: "Live image results as JSON: image URL, thumbnail, width, height and source page. Billed per search in Searlo credits (see searlo.tech/pricing)."
   llm: "Searches for images. Returns JSON with the image URL, thumbnail URL, width, height and source page for each image."
 parameters:
   - name: query

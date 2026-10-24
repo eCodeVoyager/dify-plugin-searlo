@@ -5,7 +5,7 @@ identity:
     en_US: Maps Search
 description:
   human:
-    en_US: "Local businesses as JSON: name, address, rating, review count, category, phone, website, opening state and coordinates. 1 credit per search."
+    en_US: "Local businesses as JSON: name, address, rating, review count, category, phone, website, opening state and coordinates. Billed per search in Searlo credits (see searlo.tech/pricing)."
   llm: "Finds local businesses and places. Returns JSON with name, address, rating, review count, price level, category, phone, website, opening state and coordinates. Put the place in the query, for example 'dentists in Austin TX'."
 parameters:
   - name: query
