@@ -5,7 +5,7 @@
 - **Author**: searlo
 - **Plugin name**: searlo
 - **Version**: 0.2.0
-- **Source repository**: https://github.com/searlo/dify-plugin-searlo
+- **Source repository**: https://github.com/eCodeVoyager/dify-plugin-searlo
 - **Contact**: hello@searlo.tech
 
 ## Submission type

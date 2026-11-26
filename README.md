@@ -2,7 +2,7 @@
 
 Live search results as clean JSON for Dify apps, agents and workflows: web, news, images, maps, shopping, the full results page, and AI answers with their cited sources.
 
-**Author:** searlo · **Type:** tool · **Source:** https://github.com/searlo/dify-plugin-searlo · **Contact:** hello@searlo.tech
+**Author:** searlo · **Type:** tool · **Source:** https://github.com/eCodeVoyager/dify-plugin-searlo · **Contact:** hello@searlo.tech
 
 ## Features
 
