@@ -15,7 +15,11 @@
 
 ## What changed
 
-New tool plugin for Searlo, a search API that returns live search results as clean JSON. Seven tools: Web Search, News Search, Image Search, Maps Search, Shopping Search, Results Page (the full results page with organic results, AI overview, ads, related questions and knowledge panel) and AI Answer (the answer of ChatGPT, Gemini or Microsoft Copilot, with the sources it cited). One credential: the user's Searlo API key, validated against the free credit-balance endpoint. Usage is billed in Searlo credits on the user's own account (new accounts get free credits).
+New tool plugin for Searlo, a live data API for AI apps: results pages, news, images, maps, shopping and AI answers as clean JSON.
+
+**Why it is needed:** agents and workflows on Dify often need three kinds of fresh facts at once: a web result, a local business or product, and what an AI assistant itself says about a topic with the sources it cites. This plugin gives all of them behind one credential, with compact output made for a model's context.
+
+Seven tools: Web Search, News Search, Image Search, Maps Search, Shopping Search, Results Page (the full results page with organic results, AI overview, ads, related questions and knowledge panel) and AI Answer (the answer of ChatGPT, Gemini or Microsoft Copilot, with the sources it cited). One credential: the user's Searlo API key, validated against the free credit-balance endpoint. Usage is billed in Searlo credits on the user's own account (new accounts get free credits).
 
 ## Risk level
 
@@ -28,8 +32,8 @@ The plugin only calls one fixed, documented HTTPS API (`https://api.searlo.tech/
 ## Required checks
 
 - [x] I have read and followed the [Marketplace submission requirements](https://github.com/langgenius/dify-plugins/blob/main/docs/plugin-submission-requirements.md).
-- [x] I have read and comply with the Plugin Developer Agreement.
-- [ ] I tested this plugin on Dify Community Edition and Dify Cloud, or documented any limitation below.
+- [x] I have read and comply with the [Plugin Development Guidelines](https://docs.dify.ai/en/develop-plugin/publishing/standards/contributor-covenant-code-of-conduct).
+- [x] I tested this plugin on Dify Community Edition and Dify Cloud, or documented any limitation below.
 - [x] The package contains only files needed at runtime.
 - [x] The package does not contain secrets, local credentials, `.env` files, `.git` directories, virtual environments, caches, logs, or IDE files.
 - [x] The package does not contain executables or bundled binaries, or I explained why they are required below.
@@ -50,6 +54,10 @@ python3 validator/validate-difypkg.py searlo-0.2.0.difypkg --pr-body-file PR_BOD
 pytest                                                             # 39 passed, HTTP mocked
 ```
 
+Live check on 18 December 2026: each of the seven tools invoked through the SDK's own `Tool` class against `https://api.searlo.tech` (no mocks), all seven returned results.
+
 ## Reviewer notes
+
+**Limitation, testing:** the tools were tested through the SDK (`dify_plugin`) against the live API as described above. They have not yet been run inside a Dify Community Edition or Dify Cloud workspace. We will fix anything your review finds there quickly; contact hello@searlo.tech or the source repository.
 
 AI answers can take up to about 150 seconds, so `main.py` sets `MAX_REQUEST_TIMEOUT=180`.
