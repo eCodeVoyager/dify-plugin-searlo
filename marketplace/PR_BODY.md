@@ -15,7 +15,7 @@
 
 ## What changed
 
-New tool plugin for Searlo, a search API that returns live search results as clean JSON. Seven tools: Web Search, News Search, Image Search, Maps Search, Shopping Search, Results Page (the full results page with organic results, AI overview, ads, related questions and knowledge panel) and AI Answer (the answer of ChatGPT, Gemini, Microsoft Copilot, Google AI Mode or Grok, with the sources it cited). One credential: the user's Searlo API key, validated against the free credit-balance endpoint. Usage is billed in Searlo credits on the user's own account (new accounts get free credits).
+New tool plugin for Searlo, a search API that returns live search results as clean JSON. Seven tools: Web Search, News Search, Image Search, Maps Search, Shopping Search, Results Page (the full results page with organic results, AI overview, ads, related questions and knowledge panel) and AI Answer (the answer of ChatGPT, Gemini or Microsoft Copilot, with the sources it cited). One credential: the user's Searlo API key, validated against the free credit-balance endpoint. Usage is billed in Searlo credits on the user's own account (new accounts get free credits).
 
 ## Risk level
 

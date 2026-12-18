@@ -14,7 +14,7 @@ Live search results as clean JSON for Dify apps, agents and workflows: web, news
 | Maps Search | Places: name, address, rating, review count, category, phone, website, opening state, coordinates |
 | Shopping Search | Products: title, price, discount, merchant, shipping, rating, link |
 | Results Page | The full results page: organic results (with `url`), AI overview, ads, related questions, related searches, videos, knowledge panel |
-| AI Answer | An AI engine's answer with the sources it cited: ChatGPT, Gemini, Microsoft Copilot, Google AI Mode or Grok |
+| AI Answer | An AI engine's answer with the sources it cited: ChatGPT, Gemini or Microsoft Copilot |
 
 Each call uses Searlo credits from your account; the credits per tool are on [searlo.tech/pricing](https://searlo.tech/pricing). A call that fails uses none. Web search answers in about 1 second at the median (p90 about 2.5 seconds, measured September 2026). AI answers often take 20 to 70 seconds.
 
@@ -47,4 +47,4 @@ API reference: [searlo.tech/docs](https://searlo.tech/docs).
 
 The plugin sends your queries and your API key to the Searlo API (`api.searlo.tech`) and nothing else. See [PRIVACY.md](PRIVACY.md).
 
-Searlo is independent and not affiliated with Google, OpenAI, Microsoft or xAI.
+Searlo is independent and not affiliated with OpenAI, Google or Microsoft.
