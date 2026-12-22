@@ -48,15 +48,20 @@ None of the listed sensitive capabilities. The validator's "arbitrary network re
 ## Local validation
 
 ```
-dify plugin package ./dify-plugin-searlo -o searlo-0.2.0.difypkg   # dify CLI 0.6.10: packaged successfully
+dify plugin package ./dify-plugin-searlo -o searlo-0.2.0.difypkg   # dify CLI 0.6.10, 18 December 2026: packaged successfully
+                                                                   # 22 December 2026: manifest.yaml replaced (tags added), no other file changed
 python3 validator/validate-difypkg.py searlo-0.2.0.difypkg --pr-body-file PR_BODY.md
                                                                    # dify-marketplace-toolkit: 0 blocking failures
+python3 .github/scripts/governance/check_manifest_tags.py          # 0 errors
+python3 .github/scripts/governance/check_packaging_rules.py        # 0 blocking findings, 0 warnings
 pytest                                                             # 39 passed, HTTP mocked
 ```
 
 Live check on 18 December 2026: each of the seven tools invoked through the SDK's own `Tool` class against `https://api.searlo.tech` (no mocks), all seven returned results.
 
 ## Reviewer notes
+
+This replaces #4359, which was closed because `tags` was missing. `manifest.yaml` now declares `search`, `news` and `rag`. Nothing else in the package changed.
 
 **Limitation, testing:** the tools were tested through the SDK (`dify_plugin`) against the live API as described above. They have not yet been run inside a Dify Community Edition or Dify Cloud workspace. We will fix anything your review finds there quickly; contact hello@searlo.tech or the source repository.
 
