@@ -4,6 +4,7 @@
 
 First Marketplace submission.
 
+- `manifest.yaml` declares the Marketplace tags `search`, `news` and `rag`.
 - Results Page: organic results now keep their address. The API names it `url`; the tool kept only `link`, so every organic result came back without one.
 - Results Page: new **Include AI overview** setting (on by default). A page whose overview has to be rendered costs more credits.
 - Results Page: removed the device setting (the API returns the desktop layout for every device), and a country that is not a two-letter code is refused before any call.

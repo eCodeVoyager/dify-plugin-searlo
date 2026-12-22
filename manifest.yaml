@@ -8,6 +8,10 @@ description:
   en_US: "Live search results as clean JSON: web, news, images, maps, shopping, full results pages and AI answers."
 icon: icon.svg
 icon_dark: icon-dark.svg
+tags:
+  - search
+  - news
+  - rag
 resource:
   memory: 268435456
   permission: {}
