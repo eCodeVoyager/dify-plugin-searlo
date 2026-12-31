@@ -1,4 +1,4 @@
-version: 0.2.0
+version: 0.2.1
 type: plugin
 author: searlo
 name: searlo
@@ -11,7 +11,6 @@ icon_dark: icon-dark.svg
 tags:
   - search
   - news
-  - rag
 resource:
   memory: 268435456
   permission: {}

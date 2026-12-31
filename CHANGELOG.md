@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 (2026-12-31)
+
+- Marketplace tags: `rag` is removed from `manifest.yaml` and `provider/searlo.yaml`; `search` and `news` stay. Measured on 31 December 2026: the Marketplace search lists plugins tagged `rag` only to Dify 1.9.0 and later, so older installations could not find the plugin.
+- README: the answer-time figures of September 2026 are removed.
+- No change to any tool.
+
 ## 0.2.0 (2026-10-24)
 
 First Marketplace submission.

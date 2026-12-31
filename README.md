@@ -16,7 +16,7 @@ Live search results as clean JSON for Dify apps, agents and workflows: web, news
 | Results Page | The full results page: organic results (with `url`), AI overview, ads, related questions, related searches, videos, knowledge panel |
 | AI Answer | An AI engine's answer with the sources it cited: ChatGPT, Gemini or Microsoft Copilot |
 
-Each call uses Searlo credits from your account; the credits per tool are on [searlo.tech/pricing](https://searlo.tech/pricing). A call that fails uses none. Web search answers in about 1 second at the median (p90 about 2.5 seconds, measured September 2026). AI answers often take 20 to 70 seconds.
+Each call uses Searlo credits from your account; the credits per tool are on [searlo.tech/pricing](https://searlo.tech/pricing). A call that fails uses none.
 
 ## Setup
 
