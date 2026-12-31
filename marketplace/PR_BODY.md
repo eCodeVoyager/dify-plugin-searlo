@@ -4,22 +4,26 @@
 
 - **Author**: searlo
 - **Plugin name**: searlo
-- **Version**: 0.2.0
+- **Version**: 0.2.1
 - **Source repository**: https://github.com/eCodeVoyager/dify-plugin-searlo
 - **Contact**: hello@searlo.tech
 
 ## Submission type
 
-- [x] New plugin
-- [ ] Version update
+- [ ] New plugin
+- [x] Version update
 
 ## What changed
 
-New tool plugin for Searlo, a live data API for AI apps: results pages, news, images, maps, shopping and AI answers as clean JSON.
+Version update of the Searlo tool plugin; 0.2.0 was merged in #4434. No tool code changed.
 
-**Why it is needed:** agents and workflows on Dify often need three kinds of fresh facts at once: a web result, a local business or product, and what an AI assistant itself says about a topic with the sources it cites. This plugin gives all of them behind one credential, with compact output made for a model's context.
+- **Marketplace tags:** `rag` is removed from `manifest.yaml` and `provider/searlo.yaml`; `search` and `news` stay. Measured on 31 December 2026 with the Marketplace search API: the query `searlo` returns the plugin when the request carries `X-Dify-Version` 1.9.0 or later, and nothing with no version or with 1.8.1. A filter on the tag `rag` returns 71 plugins with version 1.9.0 and none without a version. So installations before 1.9.0 could not find the plugin.
+- **README:** the answer-time figures measured in September 2026 are removed.
+- **Version:** `manifest.yaml` and `pyproject.toml` say 0.2.1.
 
-Seven tools: Web Search, News Search, Image Search, Maps Search, Shopping Search, Results Page (the full results page with organic results, AI overview, ads, related questions and knowledge panel) and AI Answer (the answer of ChatGPT, Gemini or Microsoft Copilot, with the sources it cited). One credential: the user's Searlo API key, validated against the free credit-balance endpoint. Usage is billed in Searlo credits on the user's own account (new accounts get free credits).
+Four files differ from the published 0.2.0 package: `manifest.yaml`, `provider/searlo.yaml`, `README.md` and `pyproject.toml`. No breaking changes: tool names, parameters and outputs are the same.
+
+This PR also removes `searlo-0.2.0.difypkg` from the directory, as the curation policy asks (one version per directory, and all versions of a plugin declare the same tags). 0.2.0 stays available as a GitHub Release of the source repository.
 
 ## Risk level
 
@@ -27,7 +31,7 @@ Seven tools: Web Search, News Search, Image Search, Maps Search, Shopping Search
 - [x] Medium risk
 - [ ] High risk
 
-The plugin only calls one fixed, documented HTTPS API (`https://api.searlo.tech/api/v1`). It is marked medium because it sends user content (the search query or question) to that external service.
+Unchanged from 0.2.0. The plugin only calls one fixed, documented HTTPS API (`https://api.searlo.tech/api/v1`). It is marked medium because it sends user content (the search query or question) to that external service.
 
 ## Required checks
 
@@ -43,26 +47,23 @@ The plugin only calls one fixed, documented HTTPS API (`https://api.searlo.tech/
 
 ## Security and privacy notes
 
-None of the listed sensitive capabilities. The validator's "arbitrary network requests" signal is the single `httpx.get` in `utils/searlo.py`: its URL is the fixed constant `https://api.searlo.tech/api/v1` plus a fixed path per tool, and user input only ever goes into query parameters. The plugin makes GET requests to that one host, `api.searlo.tech`, with a 15 to 150 second timeout per tool. It does not fetch user-supplied URLs, run code, or touch the filesystem. The API key is sent only in the `x-api-key` header to that host and never appears in errors or logs.
+Unchanged from 0.2.0. None of the listed sensitive capabilities. The validator's "arbitrary network requests" signal is the single `httpx.get` in `utils/searlo.py`: its URL is the fixed constant `https://api.searlo.tech/api/v1` plus a fixed path per tool, and user input only ever goes into query parameters. The plugin makes GET requests to that one host, `api.searlo.tech`, and every tool sets a request timeout. It does not fetch user-supplied URLs, run code, or touch the filesystem. The API key is sent only in the `x-api-key` header to that host and never appears in errors or logs.
 
 ## Local validation
 
 ```
-dify plugin package ./dify-plugin-searlo -o searlo-0.2.0.difypkg   # dify CLI 0.6.10, 18 December 2026: packaged successfully
-                                                                   # 22 December 2026: manifest.yaml replaced (tags added), no other file changed
-python3 validator/validate-difypkg.py searlo-0.2.0.difypkg --pr-body-file PR_BODY.md
-                                                                   # dify-marketplace-toolkit: 0 blocking failures
-python3 .github/scripts/governance/check_manifest_tags.py          # 0 errors
+git archive v0.2.1 | tar -x -C export/dify-plugin-searlo           # clean export of the tagged commit
+dify plugin package ./dify-plugin-searlo -o searlo-0.2.1.difypkg   # dify CLI 0.6.10, 31 December 2026: packaged successfully
+python3 validator/validate-difypkg.py searlo-0.2.1.difypkg --pr-body-file PR_BODY.md
+                                                                   # dify-marketplace-toolkit 83ee707: 0 blocking failures
+python3 validator/check-pr-body.py --pr-body-file PR_BODY.md       # passed
+python3 validator/check-pkg-paths.py                               # one added package, one older version removed
 python3 .github/scripts/governance/check_packaging_rules.py        # 0 blocking findings, 0 warnings
+python3 .github/scripts/governance/check_manifest_tags.py          # 0 errors
 pytest                                                             # 39 passed, HTTP mocked
+ruff check . && ruff format --check .                              # clean
 ```
-
-Live check on 18 December 2026: each of the seven tools invoked through the SDK's own `Tool` class against `https://api.searlo.tech` (no mocks), all seven returned results.
 
 ## Reviewer notes
 
-This replaces #4359, which was closed because `tags` was missing. `manifest.yaml` now declares `search`, `news` and `rag`. Nothing else in the package changed.
-
-**Limitation, testing:** the tools were tested through the SDK (`dify_plugin`) against the live API as described above. They have not yet been run inside a Dify Community Edition or Dify Cloud workspace. We will fix anything your review finds there quickly; contact hello@searlo.tech or the source repository.
-
-AI answers can take up to about 150 seconds, so `main.py` sets `MAX_REQUEST_TIMEOUT=180`.
+**Limitation, testing:** no tool code changed since 0.2.0, so for this version only the automated tests ran, with HTTP mocked. The tools were not called against the live API again for this version, and we have not run the plugin inside a Dify Community Edition or Dify Cloud workspace. We will fix anything your review finds quickly; contact hello@searlo.tech or the source repository.
