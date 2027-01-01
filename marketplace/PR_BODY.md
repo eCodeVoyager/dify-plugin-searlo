@@ -4,7 +4,7 @@
 
 - **Author**: searlo
 - **Plugin name**: searlo
-- **Version**: 0.2.1
+- **Version**: 0.2.2
 - **Source repository**: https://github.com/eCodeVoyager/dify-plugin-searlo
 - **Contact**: hello@searlo.tech
 
@@ -15,13 +15,15 @@
 
 ## What changed
 
-Version update of the Searlo tool plugin; 0.2.0 was merged in #4434. No tool code changed.
+Version update of the Searlo tool plugin; 0.2.0 was merged in #4434. This request first carried 0.2.1. 0.2.2 includes it and takes its place.
 
+- **Web Search:** every result names its site: `domain` stands before `link`. When the link is a redirect, the result also carries `resolved: false`, and the answer carries `gotoResolveAfter`, the time from which such links open (about three minutes after the search). Until now a model saw only the redirect address. The tool description says to cite the domain of such a result.
+- **Results Page:** organic results carry `resolved` too, and `domain` stands before `url`.
 - **Marketplace tags:** `rag` is removed from `manifest.yaml` and `provider/searlo.yaml`; `search` and `news` stay. Measured on 31 December 2026 with the Marketplace search API: the query `searlo` returns the plugin when the request carries `X-Dify-Version` 1.9.0 or later, and nothing with no version or with 1.8.1. A filter on the tag `rag` returns 71 plugins with version 1.9.0 and none without a version. So installations before 1.9.0 could not find the plugin.
-- **README:** the answer-time figures measured in September 2026 are removed.
-- **Version:** `manifest.yaml` and `pyproject.toml` say 0.2.1.
+- **README:** the answer-time figures measured in September 2026 are removed, and the Web Search row names the new fields.
+- **Version:** `manifest.yaml` and `pyproject.toml` say 0.2.2.
 
-Four files differ from the published 0.2.0 package: `manifest.yaml`, `provider/searlo.yaml`, `README.md` and `pyproject.toml`. No breaking changes: tool names, parameters and outputs are the same.
+Seven files differ from the published 0.2.0 package: `manifest.yaml`, `provider/searlo.yaml`, `README.md`, `pyproject.toml`, `tools/web_search.py`, `tools/web_search.yaml` and `tools/results_page.py`. No breaking changes: tool names and parameters are the same, and no output field was removed or renamed.
 
 This PR also removes `searlo-0.2.0.difypkg` from the directory, as the curation policy asks (one version per directory, and all versions of a plugin declare the same tags). 0.2.0 stays available as a GitHub Release of the source repository.
 
@@ -52,18 +54,20 @@ Unchanged from 0.2.0. None of the listed sensitive capabilities. The validator's
 ## Local validation
 
 ```
-git archive v0.2.1 | tar -x -C export/dify-plugin-searlo           # clean export of the tagged commit
-dify plugin package ./dify-plugin-searlo -o searlo-0.2.1.difypkg   # dify CLI 0.6.10, 31 December 2026: packaged successfully
-python3 validator/validate-difypkg.py searlo-0.2.1.difypkg --pr-body-file PR_BODY.md
+git archive v0.2.2 | tar -x -C export/dify-plugin-searlo           # clean export of the tagged commit
+dify plugin package ./dify-plugin-searlo -o searlo-0.2.2.difypkg   # dify CLI 0.6.10, 1 January 2027: packaged successfully
+python3 validator/validate-difypkg.py searlo-0.2.2.difypkg --pr-body-file PR_BODY.md
                                                                    # dify-marketplace-toolkit 83ee707: 0 blocking failures
 python3 validator/check-pr-body.py --pr-body-file PR_BODY.md       # passed
 python3 validator/check-pkg-paths.py                               # one added package, one older version removed
 python3 .github/scripts/governance/check_packaging_rules.py        # 0 blocking findings, 0 warnings
 python3 .github/scripts/governance/check_manifest_tags.py          # 0 errors
-pytest                                                             # 39 passed, HTTP mocked
+pytest                                                             # 40 passed, HTTP mocked
 ruff check . && ruff format --check .                              # clean
 ```
 
 ## Reviewer notes
 
-**Limitation, testing:** no tool code changed since 0.2.0, so for this version only the automated tests ran, with HTTP mocked. The tools were not called against the live API again for this version, and we have not run the plugin inside a Dify Community Edition or Dify Cloud workspace. We will fix anything your review finds quickly; contact hello@searlo.tech or the source repository.
+**Limitation, testing:** the new output fields are covered by automated tests with HTTP mocked. The tools were not called against the live API for this version, and we have not run the plugin inside a Dify Community Edition or Dify Cloud workspace. We will fix anything your review finds quickly; contact hello@searlo.tech or the source repository.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
