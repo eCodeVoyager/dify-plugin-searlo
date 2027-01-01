@@ -6,7 +6,9 @@ from dify_plugin.entities.tool import ToolInvokeMessage
 
 from utils.searlo import as_int, result_list, searlo_get, text_param
 
-FIELDS = ("position", "title", "link", "snippet", "date")
+# `domain` stands before `link`: a fresh link can be a redirect (`resolved` is
+# false) that opens about three minutes after the search.
+FIELDS = ("position", "title", "domain", "link", "resolved", "snippet", "date")
 
 
 class WebSearchTool(Tool):
@@ -24,4 +26,8 @@ class WebSearchTool(Tool):
             "page": as_int(tool_parameters.get("page"), 1, 1, 100000000),
         }
         body = searlo_get(self.runtime.credentials.get("api_key", ""), "/search/web", params, timeout=30)
-        yield self.create_json_message({"query": query, "results": result_list(body, "organic", FIELDS)})
+        answer = {"query": query, "results": result_list(body, "organic", FIELDS)}
+        # From when the redirect links open (ISO 8601, UTC); absent without one.
+        if body.get("gotoResolveAfter"):
+            answer["gotoResolveAfter"] = body["gotoResolveAfter"]
+        yield self.create_json_message(answer)

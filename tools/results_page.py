@@ -8,7 +8,7 @@ from dify_plugin.entities.tool import ToolInvokeMessage
 from utils.searlo import as_int, result_list, searlo_get, text_param
 
 # The results page gives each organic result's address as `url` (not `link`).
-ORGANIC_FIELDS = ("position", "title", "url", "domain", "snippet", "date")
+ORGANIC_FIELDS = ("position", "title", "domain", "url", "resolved", "snippet", "date")
 COUNTRY = re.compile(r"^[a-z]{2}$")
 
 

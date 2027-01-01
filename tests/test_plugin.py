@@ -132,6 +132,7 @@ def test_web_search(api) -> None:
                     "link": "https://example.com/crm",
                     "snippet": "Compared.",
                     "favicon": "https://example.com/f.ico",
+                    "domain": "example.com",
                     "date": "2026-09-12",
                 }
             ],
@@ -148,12 +149,31 @@ def test_web_search(api) -> None:
             {
                 "position": 1,
                 "title": "Best CRMs",
+                "domain": "example.com",
                 "link": "https://example.com/crm",
                 "snippet": "Compared.",
                 "date": "2026-09-12",
             }
         ],
     }
+
+
+def test_web_search_names_the_site_of_a_redirect_result(api) -> None:
+    link = "https://www.google.com/goto?url=a"
+    row = {
+        "position": 1,
+        "title": "T",
+        "link": link,
+        "redirectUrl": link,
+        "resolved": False,
+        "domain": "www.example.com",
+    }
+    api.get("/search/web").respond(json={"organic": [row], "gotoResolveAfter": "2027-01-01T12:02:30.000Z"})
+    out = json_of(run("web_search", {"query": "q"}))
+    assert out["gotoResolveAfter"] == "2027-01-01T12:02:30.000Z"
+    item = out["results"][0]
+    assert item == {"position": 1, "title": "T", "domain": "www.example.com", "link": link, "resolved": False}
+    assert list(item).index("domain") < list(item).index("link")
 
 
 def test_defaults_and_empty_options_are_not_sent(api) -> None:

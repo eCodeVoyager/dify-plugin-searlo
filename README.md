@@ -8,7 +8,7 @@ Live search results as clean JSON for Dify apps, agents and workflows: web, news
 
 | Tool | What it returns |
 |---|---|
-| Web Search | Organic results: position, title, link, snippet, date |
+| Web Search | Organic results: position, title, domain, link, snippet, date. A fresh link can be a redirect (`resolved: false`) that opens about three minutes after the search (`gotoResolveAfter`); `domain` names the site at once |
 | News Search | Articles: headline, link, snippet, publisher, date |
 | Image Search | Images: image URL, thumbnail, width, height, source page |
 | Maps Search | Places: name, address, rating, review count, category, phone, website, opening state, coordinates |
